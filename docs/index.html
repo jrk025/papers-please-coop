@@ -157,6 +157,19 @@
   footer{border-top:var(--px) solid #000;box-shadow:0 calc(var(--px)*-1) 0 var(--line);margin-top:30px;padding:26px 0 40px;color:var(--muted);font-size:20px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 
+  /* --- download counter (booth number display) --- */
+  .counter{display:inline-flex;align-items:center;gap:12px;margin-top:18px;padding:6px 8px 6px 12px;background:var(--wall);border:var(--px) solid #000;box-shadow:inset var(--px) var(--px) 0 var(--wall-2), var(--px) var(--px) 0 #000;animation:rise .7s cubic-bezier(.2,.8,.2,1) .32s both}
+  .counter[hidden]{display:none}
+  .counter-label{font-family:"Silkscreen";font-size:11px;line-height:1.25;letter-spacing:.1em;color:var(--muted)}
+  .counter-num{
+    font-family:"VT323",monospace;font-size:38px;line-height:1;min-width:4ch;text-align:right;
+    padding:4px 10px 2px;background:#0f120d;color:#8cff6a;border:3px solid #000;
+    text-shadow:0 0 6px rgba(140,255,106,.6);letter-spacing:.08em;
+    background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.35) 0 2px,transparent 2px 4px);
+  }
+  .counter-num.tick{animation:tick .12s steps(1)}
+  @keyframes tick{50%{color:#d6ffc8}}
+
   /* --- animation: hero entrance --- */
   .hero .eyebrow,.hero h1,.hero .lead,.hero .dl,.hero .meta{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
   .hero h1{animation-delay:.08s}.hero .lead{animation-delay:.18s}.hero .dl{animation-delay:.28s}.hero .meta{animation-delay:.36s}
@@ -285,6 +298,10 @@
           </a>
           <a class="btn ghost" href="https://github.com/jrk025/papers-please-coop/releases">ALL RELEASES</a>
         </div>
+        <div class="counter" id="counter" hidden>
+          <span class="counter-label">TOTAL<br>DOWNLOADS</span>
+          <span class="counter-num" id="dlnum">0</span>
+        </div>
         <p class="meta">Version <b id="ver">0.3.6</b> · <b id="size">153 KB</b> · Windows · Steam version 1.4.11.124</p>
       </div>
 
@@ -400,13 +417,41 @@
     });
   })();
 
-  // Fill in the newest release's version and size; keep the defaults if GitHub can't be reached.
-  fetch("https://api.github.com/repos/jrk025/papers-please-coop/releases/latest")
+  // From GitHub: the newest release's version, size and link, plus the setup's download count
+  // summed over every release. Keeps the defaults (and hides the counter) if GitHub can't be reached.
+  function countUp(el, target) {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || target < 2) { el.textContent = target.toLocaleString("en-US"); return; }
+    const start = performance.now(), dur = Math.min(1800, 500 + target * 6);
+    let last = -1;
+    (function frame(now) {
+      const t = Math.min(1, (now - start) / dur);
+      const n = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      if (n !== last) {
+        el.textContent = n.toLocaleString("en-US");
+        el.classList.remove("tick"); void el.offsetWidth; el.classList.add("tick");
+        last = n;
+      }
+      if (t < 1) requestAnimationFrame(frame);
+    })(start);
+  }
+
+  fetch("https://api.github.com/repos/jrk025/papers-please-coop/releases?per_page=100")
     .then(r => r.ok ? r.json() : Promise.reject())
-    .then(rel => {
+    .then(list => {
+      const isSetup = a => /\.bat$/i.test(a.name);
+      const total = list.reduce((sum, rel) =>
+        sum + (rel.assets || []).filter(isSetup).reduce((s, a) => s + a.download_count, 0), 0);
+
+      const counter = document.getElementById("counter");
+      counter.hidden = false;
+      countUp(document.getElementById("dlnum"), total);
+
+      const rel = list.find(r => !r.draft && !r.prerelease);
+      if (!rel) return;
       const v = (rel.tag_name || "").replace(/^v/, "");
       if (v) document.getElementById("ver").textContent = v;
-      const a = (rel.assets || []).find(x => /\.bat$/i.test(x.name));
+      const a = (rel.assets || []).find(isSetup);
       if (a) {
         document.getElementById("size").textContent = Math.round(a.size / 1024) + " KB";
         document.getElementById("download").href = a.browser_download_url;
