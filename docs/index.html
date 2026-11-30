@@ -157,6 +157,84 @@
   footer{border-top:var(--px) solid #000;box-shadow:0 calc(var(--px)*-1) 0 var(--line);margin-top:30px;padding:26px 0 40px;color:var(--muted);font-size:20px}
   footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
 
+  /* --- animation: hero entrance --- */
+  .hero .eyebrow,.hero h1,.hero .lead,.hero .dl,.hero .meta{animation:rise .7s cubic-bezier(.2,.8,.2,1) both}
+  .hero h1{animation-delay:.08s}.hero .lead{animation-delay:.18s}.hero .dl{animation-delay:.28s}.hero .meta{animation-delay:.36s}
+  .permit{animation:drop .8s cubic-bezier(.2,1.3,.4,1) .2s both}
+  @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  @keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-6deg)}to{opacity:1;transform:rotate(1.5deg)}}
+  .hero h1 span{animation:flicker 6s steps(1) 1.2s infinite}
+  @keyframes flicker{0%,100%{opacity:1}92%{opacity:1}93%{opacity:.35}94%{opacity:1}96%{opacity:.5}97%{opacity:1}}
+
+  /* download button: pulsing ring */
+  .btn#download::after{content:"";position:absolute;inset:-4px;border:var(--px) solid #8cc06f;opacity:0;animation:ring 2.6s ease-out 1.4s infinite;pointer-events:none}
+  @keyframes ring{0%{opacity:.8;inset:-4px}70%,100%{opacity:0;inset:-18px}}
+  .btn svg{transition:transform .2s}
+  .btn#download:hover svg{animation:hop .5s steps(2) infinite}
+  @keyframes hop{50%{transform:translateY(3px)}}
+
+  /* player cursors moving over the permit */
+  .cur{position:absolute;top:0;left:0;z-index:3;pointer-events:none;display:flex;align-items:flex-start;gap:2px;filter:drop-shadow(2px 2px 0 rgba(0,0,0,.5))}
+  .cur svg{width:16px;height:20px}
+  .cur b{font-family:"Silkscreen";font-weight:400;font-size:10px;color:#fff;padding:1px 4px;margin-top:12px;border:2px solid #000}
+  .cur.p1{color:#f2c641}.cur.p1 b{background:#9a7318}
+  .cur.p2{color:#6fb3ff}.cur.p2 b{background:#2d5f9a}
+  .cur.p3{color:#ff7fb0}.cur.p3 b{background:#9a2d5f}
+  .cur.p1{animation:m1 9s ease-in-out infinite}
+  .cur.p2{animation:m2 11s ease-in-out infinite}
+  .cur.p3{animation:m3 10s ease-in-out infinite}
+  @keyframes m1{0%,100%{transform:translate(40px,190px)}25%{transform:translate(220px,120px)}50%{transform:translate(260px,250px)}75%{transform:translate(120px,70px)}}
+  @keyframes m2{0%,100%{transform:translate(280px,60px)}30%{transform:translate(90px,230px)}60%{transform:translate(200px,180px)}80%{transform:translate(30px,110px)}}
+  @keyframes m3{0%,100%{transform:translate(160px,280px)}20%{transform:translate(300px,140px)}55%{transform:translate(60px,40px)}80%{transform:translate(230px,90px)}}
+
+  /* traveler queue walking to the booth */
+  .queue{position:relative;height:84px;margin-top:40px;border-bottom:var(--px) solid #000;box-shadow:0 var(--px) 0 var(--line);overflow:hidden}
+  .queue::before{content:"";position:absolute;left:0;right:0;bottom:0;height:var(--px);background:repeating-linear-gradient(90deg,#55554a 0 16px,transparent 16px 32px);animation:road 1.6s linear infinite}
+  @keyframes road{to{background-position:-32px 0}}
+  .booth{position:absolute;left:16px;bottom:0;width:96px;height:70px;z-index:2;background:#3d3e35;border:var(--px) solid #000;box-shadow:inset var(--px) var(--px) 0 #55564b}
+  .booth::before{content:"";position:absolute;left:-10px;right:-10px;top:-14px;height:10px;background:var(--red);border:var(--px) solid #000}
+  .booth::after{content:"";position:absolute;right:12px;top:14px;width:30px;height:22px;background:#1a1b17;border:3px solid #000;box-shadow:inset 0 -6px 0 #c99a2e33}
+  .booth i{position:absolute;left:12px;top:12px;width:12px;height:12px;border:3px solid #000;animation:light 3.2s steps(1) infinite}
+  @keyframes light{0%{background:#8cc06f}50%{background:#e0574e}}
+  .walkers i{position:absolute;bottom:0;left:100%;width:16px;height:34px;animation:walk 18s linear infinite, bob .46s steps(2) infinite}
+  .walkers i::before{content:"";position:absolute;top:0;left:4px;width:8px;height:9px;background:#c8a882;box-shadow:0 -3px 0 var(--hat,#2b2620)}
+  .walkers i::after{content:"";position:absolute;top:10px;left:0;width:16px;height:24px;background:var(--c,#555);box-shadow:inset 0 -6px 0 rgba(0,0,0,.35)}
+  .walkers i:nth-child(1){--c:#5a4a3a;animation-delay:0s,0s}
+  .walkers i:nth-child(2){--c:#3f4e5c;--hat:#6b2a24;animation-delay:-3s,-.1s}
+  .walkers i:nth-child(3){--c:#6b5b2e;animation-delay:-6s,-.2s}
+  .walkers i:nth-child(4){--c:#4c3f52;--hat:#3a3a3a;animation-delay:-9s,-.3s}
+  .walkers i:nth-child(5){--c:#55623f;animation-delay:-12s,-.15s}
+  .walkers i:nth-child(6){--c:#6a3f36;--hat:#1d2a3a;animation-delay:-15s,-.25s}
+  @keyframes walk{from{left:100%}to{left:40px}}
+  @keyframes bob{50%{transform:translateY(-2px)}}
+
+  /* scroll reveal (classes added by script, so the page still works without it) */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+  .row.reveal{transform:translateX(-14px)}
+  .row.reveal.in{transform:none}
+  .row.reveal .mark{opacity:0}
+  .row.reveal.in .mark{animation:thunk .35s cubic-bezier(.3,1.6,.5,1) .25s both}
+  @keyframes thunk{0%{opacity:0;transform:rotate(-4deg) scale(2.2)}100%{opacity:1;transform:rotate(-4deg) scale(1)}}
+  ol.steps li.reveal.in::before{animation:pop .4s cubic-bezier(.3,1.6,.5,1) .15s both}
+  @keyframes pop{from{transform:scale(.3)}to{transform:none}}
+  .panel{transition:opacity .6s ease, transform .3s ease}
+  .panel:hover{transform:translate(-3px,-3px)}
+
+  /* credit */
+  .credit{display:flex;flex-direction:column;align-items:center;gap:8px;padding:34px 0 10px;text-align:center}
+  .credit small{font-family:"Silkscreen";font-size:12px;letter-spacing:.16em;color:var(--muted)}
+  .credit a{
+    font-family:"Silkscreen";font-size:clamp(22px,4vw,30px);text-decoration:none;letter-spacing:.08em;
+    color:#e0574e;border:5px solid #e0574e;padding:6px 18px;transform:rotate(-5deg);display:inline-block;
+    transition:transform .2s;
+  }
+  .credit a:hover{transform:rotate(0) scale(1.06)}
+  .credit.reveal{transform:none}
+  .credit.reveal a{opacity:0}
+  .credit.reveal.in a{animation:stampC .45s cubic-bezier(.3,1.6,.5,1) .2s both}
+  @keyframes stampC{0%{opacity:0;transform:rotate(-5deg) scale(2.4)}100%{opacity:1;transform:rotate(-5deg) scale(1)}}
+
   @media (max-width:820px){
     .hero{padding-top:36px}
     .hero .wrap,.grid2{grid-template-columns:1fr}
@@ -169,7 +247,14 @@
     .row{grid-template-columns:1fr}
     .mark{justify-self:start}
   }
-  @media (prefers-reduced-motion:reduce){.stamp{animation:none}}
+  @media (max-width:820px){ .permit{animation-name:rise} }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+    .reveal,.row.reveal .mark,.credit.reveal a{opacity:1!important;transform:none!important}
+    .credit a{transform:rotate(-5deg)!important}
+    .walkers i:nth-child(1){left:140px}.walkers i:nth-child(2){left:170px}.walkers i:nth-child(3){left:200px}
+    .walkers i:nth-child(4){left:230px}.walkers i:nth-child(5){left:260px}.walkers i:nth-child(6){left:290px}
+  }
 </style>
 </head>
 <body>
@@ -215,6 +300,15 @@
           <dt>PURPOSE</dt><dd>Inspection</dd>
         </dl>
         <div class="stamp">APPROVED</div>
+        <div class="cur p1" aria-hidden="true"><svg viewBox="0 0 8 10" shape-rendering="crispEdges"><path fill="#000" d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2H5V9H4V8H3v1H2v1H1V9H0z"/><path fill="currentColor" d="M1 2h1v1h1v1h1v1h1v1h1v1H4v1h1v1h-1V8H3V7H2v1H1z"/></svg><b>P1</b></div>
+        <div class="cur p2" aria-hidden="true"><svg viewBox="0 0 8 10" shape-rendering="crispEdges"><path fill="#000" d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2H5V9H4V8H3v1H2v1H1V9H0z"/><path fill="currentColor" d="M1 2h1v1h1v1h1v1h1v1h1v1H4v1h1v1h-1V8H3V7H2v1H1z"/></svg><b>P2</b></div>
+        <div class="cur p3" aria-hidden="true"><svg viewBox="0 0 8 10" shape-rendering="crispEdges"><path fill="#000" d="M0 0h1v1h1v1h1v1h1v1h1v1h1v1h1v1H5v1h1v2H5V9H4V8H3v1H2v1H1V9H0z"/><path fill="currentColor" d="M1 2h1v1h1v1h1v1h1v1h1v1H4v1h1v1h-1V8H3V7H2v1H1z"/></svg><b>P3</b></div>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="queue" aria-hidden="true">
+        <div class="booth"><i></i></div>
+        <div class="walkers"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
     </div>
   </div>
@@ -276,6 +370,10 @@
 </main>
 
 <footer>
+  <div class="credit">
+    <small>MOD MADE BY</small>
+    <a href="https://github.com/jrk025">JRK025</a>
+  </div>
   <div class="wrap">
     <span>Fan-made mod. Not affiliated with Lucas Pope or 3909 LLC. You need your own copy of the game.</span>
     <a href="https://github.com/jrk025/papers-please-coop">Source on GitHub</a>
@@ -283,6 +381,25 @@
 </footer>
 
 <script>
+  // Scroll reveal: elements fade in as they come into view, stamps land on the checklist.
+  (function () {
+    if (!("IntersectionObserver" in window)) return;
+    const els = document.querySelectorAll(".sec-head, .panel, .checklist .row, .checklist .group, ol.steps li, .note, .credit");
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+    els.forEach((el) => {
+      el.classList.add("reveal");
+      const sibs = el.parentElement.querySelectorAll(":scope > .reveal");
+      el.style.transitionDelay = Math.min([].indexOf.call(sibs, el), 6) * 60 + "ms";
+      io.observe(el);
+    });
+  })();
+
   // Fill in the newest release's version and size; keep the defaults if GitHub can't be reached.
   fetch("https://api.github.com/repos/jrk025/papers-please-coop/releases/latest")
     .then(r => r.ok ? r.json() : Promise.reject())
