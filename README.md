@@ -1,5 +1,7 @@
 # Papers, Please Co-op
 
+**Website: https://jrk025.github.io/papers-please-coop/**
+
 Online multiplayer mod for **Papers, Please** (Steam, Windows, game version 1.4.11.124), up to 3 players over Steam lobbies.
 
 - **CO-OP (F1)** – everyone works the same border booth; the games run in input lockstep.
@@ -32,5 +34,6 @@ The second command packs the DLL into `dist/PapersPleaseCoop-Setup.bat` (PowerSh
 | `installer/` | Setup template and the script that builds the .bat |
 | `dist/README.txt` | Player instructions shipped with the release |
 | `docs/NOTES.md` | Reverse-engineering and test notes |
+| `docs/index.html` | The website (GitHub Pages) |
 
 Not affiliated with Lucas Pope / 3909 LLC. You need your own copy of the game.
