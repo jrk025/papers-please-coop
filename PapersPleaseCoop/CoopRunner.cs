@@ -62,6 +62,7 @@ public partial class CoopRunner : MonoBehaviour
                 foreach (var (rect, act) in drawnButtons.ToArray()) if (rect.Contains(mp)) { act(); break; }
             }
             AutoStartFromArgs();
+            if (Plugin.Args.QuitAfterSeconds > 0 && Now > Plugin.Args.QuitAfterSeconds) { Log("test switch: quitting the game"); Plugin.Args.QuitAfterSeconds = 0; Application.Quit(); }
             CheckAutoClose();
 
             HandleInvite();
@@ -150,12 +151,28 @@ public partial class CoopRunner : MonoBehaviour
     void StartCoopGame()
     {
         if (!IsHostWithFriends) return;
-        var files = CoopDisk.Active ? new Dictionary<string, string>(CoopDisk.Files) : CoopDisk.ReadAllReal();
+        var files = CoopDisk.Active ? new Dictionary<string, string>(CoopDisk.Files) : CoopSave.FilesForNewGame();
         int seed = new System.Random().Next(1, int.MaxValue);
         message = "";
         autoStartGameAt = -1;
         hostStoppedManually = false;
         lockstep.HostStart(seed, files);
+    }
+
+    double startOverConfirmUntil = -1;
+
+    /// Host, F3 menu: put the co-op save aside so the next co-op game starts from the host's own saves.
+    /// Two clicks, so it can't happen by accident. The old save is renamed, not deleted.
+    void StartOverCoopSave()
+    {
+        if (Now > startOverConfirmUntil) { startOverConfirmUntil = Now + 5; return; }
+        startOverConfirmUntil = -1;
+        try
+        {
+            var moved = CoopSave.StartOver();
+            message = moved != null ? "CO-OP SAVE RESET - OLD ONE KEPT IN " + System.IO.Path.GetFileName(moved) : "NO CO-OP SAVE YET";
+        }
+        catch (Exception e) { message = "COULD NOT RESET THE CO-OP SAVE: " + e.Message; }
     }
 
     void StopCoopGameByHost()
@@ -174,6 +191,8 @@ public partial class CoopRunner : MonoBehaviour
         if (hu is null) { Log("cannot reboot: HostUnity not found"); return; }
         if (files != null) { CoopDisk.Files = new Dictionary<string, string>(files); Determinism.Enable(seed); }
         else { CoopDisk.Files = null; Determinism.Disable(); }
+        // Only the host keeps the co-op story on disk; guests play from the copy the host sent.
+        CoopSave.Persist = files != null && (lockstep?.IsHost ?? false);
         Log(files != null ? "rebooting the game into the co-op game" : "rebooting the game back to single player");
         hu.CreateGame(hu.platform.kind);
         Log("game recreated");

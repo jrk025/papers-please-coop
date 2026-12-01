@@ -20,7 +20,7 @@ Requirements: .NET SDK 6+, a copy of the game with BepInEx 6.0.0-pre.2 (Unity.IL
 
 ```powershell
 dotnet build PapersPleaseCoop -c Release -p:GameDir="C:\path\to\Papers Please"
-py -3 -I installer/build-installer.py PapersPleaseCoop/bin/Release/net6.0/PapersPleaseCoop.dll 0.3.6 dist
+py -3 -I installer/build-installer.py PapersPleaseCoop/bin/Release/net6.0/PapersPleaseCoop.dll 0.3.7 dist
 ```
 
 The second command packs the DLL into `dist/PapersPleaseCoop-Setup.bat` (PowerShell setup in a .bat, DLL embedded and hash-pinned).

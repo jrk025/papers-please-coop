@@ -1,4 +1,4 @@
-PAPERS, PLEASE CO-OP 0.3.6 (test version)
+PAPERS, PLEASE CO-OP 0.3.7
 
 KEYS:  F1 = host co-op lobby   F2 = host versus lobby   F3 = menu
 =========================================
@@ -54,7 +54,16 @@ Friend:
   accept the invite, or press F1 when the top-left says "<HOST> IS HOSTING A CO-OP LOBBY"
 Then wait: 3 seconds after a friend joins, everyone's game restarts at the title screen
 and from then on runs in sync. Nobody needs to press anything.
-The host's saves are used, so the host picks Story / the day as usual.
+The host's co-op save is used, so the host picks Story / the day as usual.
+
+CO-OP SAVE (new in 0.3.7)
+  The co-op story is saved on the HOST's pc, in its own folder next to the game's saves
+  (%APPDATA%\3909\PapersPlease-coop). The next co-op game continues it: open Story and pick the day.
+  The very first co-op game starts from a copy of the host's own saves.
+  Your own single player saves are never changed by co-op.
+  Start over: host presses F3 > START A NEW CO-OP SAVE (click twice). The old co-op save
+  is kept in a folder named PapersPlease-coop-old-<date>.
+  To keep playing the same co-op story, the same player has to host.
 
 The line in the top-left corner always says what is going on:
   CO-OP: SYNCED - 2 PLAYERS          (green)  everything is fine
@@ -71,9 +80,9 @@ Everyone uses their own mouse. Players 2 and 3 can drag papers on the desk.
 F3 shows who is connected; CLOSE LOBBY / LEAVE LOBBY ends co-op.
 
 
-KNOWN LIMITS OF THIS TEST VERSION
----------------------------------
-- Co-op progress is NOT saved. Your own saves are never touched by co-op.
+KNOWN LIMITS
+------------
+- Only the host keeps the co-op save. If someone else hosts, it is their co-op save.
 - No keyboard in a co-op game (mouse only; Esc does nothing).
 - Stamps, lever, shutter and other buttons may only react to the host (player 1).
   Players 2-3 can always move papers.

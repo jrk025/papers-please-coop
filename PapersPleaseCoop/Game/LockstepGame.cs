@@ -7,12 +7,23 @@ using UnityEngine;
 
 namespace PapersPleaseCoop.Game;
 
-/// Saves during a co-op game live in memory: every copy starts from the host's save strings, and
-/// nothing is written to anyone's real save folder while co-op runs.
+/// Saves during a co-op game live in memory: every copy starts from the same save strings (the host's
+/// co-op save), and nothing is written to anyone's real save folder while co-op runs. The host also
+/// writes them to its co-op save folder (CoopSave).
 internal static class CoopDisk
 {
     public static Dictionary<string, string> Files;   // null = normal disk
     public static bool Active => Files != null;
+
+    /// The game's own save folder, or null.
+    public static string RealSaveDir()
+    {
+        var disk = ScreenMap.Hu?.platformDisk;
+        if (disk is null) return null;
+        string dir = disk.saveDir;
+        if (string.IsNullOrEmpty(dir)) dir = disk.getDocumentsDirectory();
+        return string.IsNullOrEmpty(dir) ? null : dir;
+    }
 
     /// Host side: read the host's real save strings (call while Files == null).
     public static Dictionary<string, string> ReadAllReal()
@@ -20,8 +31,7 @@ internal static class CoopDisk
         var files = new Dictionary<string, string>();
         var disk = ScreenMap.Hu?.platformDisk;
         if (disk is null) return files;
-        string dir = disk.saveDir;
-        if (string.IsNullOrEmpty(dir)) dir = disk.getDocumentsDirectory();
+        string dir = RealSaveDir();
         if (string.IsNullOrEmpty(dir) || !Directory.Exists(dir)) { Plugin.L.LogWarning($"[coop] save dir not found: '{dir}'"); return files; }
         foreach (var path in Directory.GetFiles(dir, "*.sav"))
         {
@@ -51,7 +61,9 @@ static class CoopDiskSet
     static bool Prefix(string name, string value)
     {
         if (!CoopDisk.Active) return true;
-        CoopDisk.Files[name] = value;
+        // null removes the string; a missing key reads back as null on every copy alike.
+        if (value == null) CoopDisk.Files.Remove(name); else CoopDisk.Files[name] = value;
+        CoopSave.OnGameWrite(name, value);
         return false;
     }
 }

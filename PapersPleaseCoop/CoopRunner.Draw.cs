@@ -286,6 +286,14 @@ public partial class CoopRunner
             }
             else if (CanStartCoopGame)
                 B("START CO-OP GAME NOW", StartCoopGame);
+            if (!IsVersus && session.Role == Session.RoleKind.Host)
+            {
+                if (CoopSave.LastError.Length > 0) T("CO-OP SAVE: " + CoopSave.LastError, Bad);
+                else if (CoopSave.Persist) T("CO-OP STORY IS SAVED ON YOUR PC AS YOU PLAY", Dim);
+                else T(CoopSave.Exists ? "CO-OP SAVE FOUND: THE NEXT CO-OP GAME CONTINUES IT" : "NO CO-OP SAVE YET: STARTS FROM YOUR OWN SAVES", Dim);
+                if (!(lockstep?.Running ?? false) && CoopSave.Exists)
+                    B(Now < startOverConfirmUntil ? "CLICK AGAIN TO START A NEW CO-OP SAVE" : "START A NEW CO-OP SAVE", StartOverCoopSave);
+            }
             if (session.Role == Session.RoleKind.Host && lobby != null && lobby.LobbyId != 0)
                 B("INVITE FRIENDS (STEAM OVERLAY)", () => SteamApi.InviteDialog(lobby.LobbyId));
             B(session.Role == Session.RoleKind.Host ? "CLOSE LOBBY" : "LEAVE LOBBY", () => { EndAll(sendBye: true); message = "Left the lobby"; });

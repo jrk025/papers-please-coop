@@ -242,7 +242,7 @@ function Do-Install([string]$gameDir) {
     Write-Host '   * Keys in game: F1 = host co-op lobby, F2 = host versus lobby, F3 = menu.'
     Write-Host '   * Your friend accepts the Steam invite, or presses the same key to join you.'
     Write-Host '   * 3 seconds after your friend joins, both games restart in sync (top-left: CO-OP: SYNCED).'
-    Write-Host '   * Co-op progress is not saved yet: your own saves are not touched.'
+    Write-Host '   * The co-op story is saved on the host''s PC (own folder): your own saves are not touched.'
     Write-Host ''
     Write-Log 'install finished'
     if (-not $Yes -and (Ask 'Start Papers, Please now?')) { Start-Process "steam://rungameid/$AppId" }
